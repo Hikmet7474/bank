@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Science & ML in Finance</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#05070f;
+  --glass:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.15);
+  --gold:#fca311;
+  --neon:#00f5ff;
+  --text:#e6e6e6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Montserrat',sans-serif;
+  background:radial-gradient(circle at top,#10162b,#05070f);
+  color:var(--text);
+}
+
+/* ===== NAV ===== */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 60px;
+  background:var(--glass);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:30px;
+}
+.logo{
+  font-weight:800;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  max-width:1200px;
+  margin:100px auto;
+  padding:40px;
+}
+
+/* ===== HEADINGS ===== */
+h1{
+  font-size:3.2em;
+  font-weight:800;
+  background:linear-gradient(90deg,var(--gold),var(--neon),var(--gold));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+h2{
+  margin-top:70px;
+  color:var(--gold);
+}
+h3{
+  color:var(--neon);
+}
+
+/* ===== TEXT ===== */
+p{
+  line-height:1.7;
+  opacity:.9;
+}
+ul{
+  margin-top:20px;
+}
+li{
+  margin-bottom:10px;
+}
+
+/* ===== CARDS ===== */
+.card{
+  margin-top:40px;
+  padding:40px;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:25px;
+  backdrop-filter:blur(25px);
+  box-shadow:0 0 60px rgba(0,245,255,.2);
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 100px rgba(0,245,255,.5);
+}
+
+/* ===== ML UI ===== */
+input,select,button{
+  width:100%;
+  padding:18px;
+  margin-top:15px;
+  border-radius:14px;
+  border:none;
+  font-size:1em;
+}
+button{
+  background:linear-gradient(90deg,var(--gold),var(--neon));
+  font-weight:700;
+  cursor:pointer;
+}
+.result{
+  margin-top:30px;
+  padding:25px;
+  border-radius:14px;
+  font-size:1.3em;
+  background:#02050d;
+  box-shadow:inset 0 0 20px #000;
+}
+.good{color:#00ff9c}
+.bad{color:#ff4d4d}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">CYBER FINANCE LAB</div>
+  <div>
+    <a href="index.html">Головна</a>
+    <a href="index2.html">Безпека</a>
+    <a href="index3.html">Core Banking</a>
+    <a href="index5.html">Контакти</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<h1>📈 Data Science та Machine Learning у фінансах</h1>
+
+<p>
+У сучасних банках більшість рішень приймаються
+<b>не людьми, а алгоритмами</b>.
+Це дозволяє зменшити ризики, усунути субʼєктивність
+та обробляти мільйони клієнтів одночасно.
+</p>
+
+<p>
+<b>Data Science</b> перетворює сирі фінансові дані
+на конкретні бізнес-рішення.
+</p>
+
+<h2>🧠 Кредитний скоринг — основа фінансових рішень</h2>
+
+<p>
+Кредитний скоринг — це оцінка ймовірності того,
+що клієнт <b>поверне кредит вчасно</b>.
+</p>
+
+<p>
+Раніше рішення приймали кредитні менеджери вручну.
+Сьогодні це робить <b>машинне навчання</b>.
+</p>
+
+<ul>
+  <li>💰 рівень доходу</li>
+  <li>📊 кредитна історія</li>
+  <li>⏱ фінансова дисципліна</li>
+  <li>🧾 стабільність зайнятості</li>
+</ul>
+
+<h3>⚙️ Як працює ML-модель?</h3>
+
+<p>
+Модель аналізує тисячі попередніх клієнтів,
+виявляє закономірності та присвоює
+<b>числовий ризиковий бал</b>.
+</p>
+
+<p>
+На основі цього бала система автоматично:
+</p>
+
+<ul>
+  <li>✔ схвалює кредит</li>
+  <li>✔ відхиляє заявку</li>
+  <li>✔ або пропонує інші умови</li>
+</ul>
+
+<h2>🧪 Навчальна симуляція кредитного скорингу</h2>
+
+<p>
+Нижче представлена <b>спрощена модель</b>,
+яка демонструє логіку прийняття рішення.
+</p>
+
+<p>
+⚠️ Це не реальна банківська модель,
+а навчальна демонстрація принципу роботи.
+</p>
+
+<div class="card">
+  <input id="income" type="number" placeholder="Місячний дохід (грн)">
+  
+  <select id="history">
+    <option value="1">Погана кредитна історія</option>
+    <option value="5">Середня кредитна історія</option>
+    <option value="10">Ідеальна кредитна історія</option>
+  </select>
+
+  <input id="debts" type="number" placeholder="Поточні борги (грн)">
+
+  <button onclick="calculateScore()">Оцінити ризик</button>
+
+  <div class="result" id="result">
+    Очікування введення даних…
+  </div>
+</div>
+
+<h2>🤖 Переваги Machine Learning у фінансах</h2>
+
+<ul>
+  <li>⚡ миттєві рішення</li>
+  <li>📉 зниження кредитних втрат</li>
+  <li>🧠 відсутність людської упередженості</li>
+  <li>📊 постійне самонавчання моделей</li>
+</ul>
+
+</div>
+
+<script>
+function calculateScore(){
+  const income = Number(document.getElementById("income").value);
+  const history = Number(document.getElementById("history").value);
+  const debts = Number(document.getElementById("debts").value);
+  const result = document.getElementById("result");
+
+  if(income <= 0){
+    result.innerHTML = "❌ Некоректні дані";
+    result.className = "result bad";
+    return;
+  }
+
+  /* Спрощена формула ризикового скору */
+  const score = (income / 1000) + (history * 20) - (debts / 200);
+
+  if(score > 120){
+    result.innerHTML = "✅ Низький ризик — кредит може бути схвалений";
+    result.className = "result good";
+  }else{
+    result.innerHTML = "❌ Високий ризик — потрібні додаткові умови";
+    result.className = "result bad";
+  }
+}
+</script>
+
+</body>
+</html>

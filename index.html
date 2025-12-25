@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cyber Finance Lab — Future of Banking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b0f1a;
+  --glass:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.15);
+  --gold:#fca311;
+  --neon:#00f5ff;
+  --text:#e6e6e6;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Montserrat',sans-serif;
+  background:radial-gradient(circle at top,#11162a,#05070f);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ===== PARTICLES BACKGROUND ===== */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 60px;
+  backdrop-filter:blur(14px);
+  background:var(--glass);
+  border-bottom:1px solid var(--border);
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:30px;
+  font-weight:500;
+  position:relative;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:0;
+  width:0;
+  height:2px;
+  background:var(--gold);
+  transition:.3s;
+}
+nav a:hover::after{width:100%}
+
+.logo{
+  font-size:1.6em;
+  font-weight:800;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+/* ===== HERO ===== */
+.hero{
+  text-align:center;
+  padding:140px 20px 100px;
+}
+.hero h1{
+  font-size:3.5em;
+  font-weight:800;
+  background:linear-gradient(90deg,var(--gold),var(--neon),var(--gold));
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:glow 5s linear infinite;
+}
+@keyframes glow{
+  from{filter:hue-rotate(0deg)}
+  to{filter:hue-rotate(360deg)}
+}
+.hero p{
+  max-width:800px;
+  margin:30px auto;
+  font-size:1.2em;
+  opacity:.85;
+}
+
+/* ===== STATS ===== */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:40px;
+  max-width:1200px;
+  margin:0 auto;
+  padding:60px 20px;
+}
+.card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  border-radius:20px;
+  padding:35px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  transform-style:preserve-3d;
+  transition:.3s;
+}
+.card:hover{
+  box-shadow:0 0 40px var(--neon);
+}
+.card h3{
+  margin-bottom:10px;
+  font-weight:600;
+}
+.value{
+  font-size:2.6em;
+  font-weight:800;
+  color:var(--gold);
+  text-shadow:0 0 15px rgba(252,163,17,.6);
+}
+
+/* ===== CTA ===== */
+.cta{
+  margin:120px auto;
+  max-width:900px;
+  text-align:center;
+  padding:60px;
+  border-radius:25px;
+  background:linear-gradient(135deg,rgba(252,163,17,.15),rgba(0,245,255,.1));
+  border:1px solid var(--border);
+  backdrop-filter:blur(25px);
+}
+.cta button{
+  margin-top:30px;
+  padding:18px 40px;
+  font-size:1em;
+  font-weight:700;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  color:#000;
+  background:linear-gradient(90deg,var(--gold),var(--neon));
+  box-shadow:0 0 30px var(--gold);
+  transition:.3s;
+}
+.cta button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 60px var(--neon);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:40px;
+  opacity:.6;
+  font-size:.9em;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+  <div class="logo">CYBER FINANCE LAB</div>
+  <div>
+    <a href="index2.html">Безпека</a>
+    <a href="index3.html">Core Banking</a>
+    <a href="index4.html">Data Science</a>
+    <a href="index5.html">Контакти</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>DIGITAL FINANCE OF THE FUTURE</h1>
+  <p>
+    Кібербезпека · Алгоритми · Штучний Інтелект · Банківські Системи  
+    <br/>Рівень: **реальні фінансові технології**
+  </p>
+</section>
+
+<section class="stats">
+  <div class="card"><h3>Transactions / sec</h3><div class="value" data-val="15000">0</div></div>
+  <div class="card"><h3>ML Accuracy</h3><div class="value" data-val="99.98">0</div></div>
+  <div class="card"><h3>Fraud Reduction</h3><div class="value" data-val="45">0</div></div>
+  <div class="card"><h3>System Uptime</h3><div class="value" data-val="99.999">0</div></div>
+</section>
+
+<section class="cta">
+  <h2>Готовий побачити реальні алгоритми?</h2>
+  <p>Інтерактивні демонстрації Core Banking, Security & AI</p>
+  <a href="index3.html"><button>Запустити систему</button></a>
+</section>
+
+<footer>
+  © 2025 Cyber Mamedov Hikmet · Next-Gen Banking
+</footer>
+
+<script>
+/* ===== COUNT UP ===== */
+document.querySelectorAll('.value').forEach(el=>{
+  const target=parseFloat(el.dataset.val);
+  let cur=0;
+  const step=target/100;
+  const i=setInterval(()=>{
+    cur+=step;
+    if(cur>=target){
+      el.textContent=target;
+      clearInterval(i);
+    }else{
+      el.textContent=cur.toFixed(2);
+    }
+  },20);
+});
+
+/* ===== 3D TILT ===== */
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=e.clientX-r.left;
+    const y=e.clientY-r.top;
+    card.style.transform=
+      `rotateX(${-(y-r.height/2)/15}deg)
+       rotateY(${(x-r.width/2)/15}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='rotateX(0) rotateY(0)';
+  });
+});
+
+/* ===== PARTICLES ===== */
+const c=document.getElementById("bg"),ctx=c.getContext("2d");
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();addEventListener("resize",resize);
+let p=Array.from({length:80},()=>({
+  x:Math.random()*c.width,
+  y:Math.random()*c.height,
+  vx:(Math.random()-.5)*.5,
+  vy:(Math.random()-.5)*.5
+}));
+function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  p.forEach(a=>{
+    a.x+=a.vx;a.y+=a.vy;
+    if(a.x<0||a.x>c.width)a.vx*=-1;
+    if(a.y<0||a.y>c.height)a.vy*=-1;
+    ctx.fillStyle="rgba(0,245,255,.6)";
+    ctx.beginPath();
+    ctx.arc(a.x,a.y,1.2,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>

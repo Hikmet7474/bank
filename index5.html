@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacts & Feedback</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#05070f;
+  --glass:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.15);
+  --gold:#fca311;
+  --neon:#00f5ff;
+  --text:#e6e6e6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Montserrat',sans-serif;
+  background:radial-gradient(circle at top,#10162b,#05070f);
+  color:var(--text);
+}
+
+/* ===== NAV ===== */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 60px;
+  background:var(--glass);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:30px;
+}
+.logo{
+  font-weight:800;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  max-width:1100px;
+  margin:100px auto;
+  padding:40px;
+}
+
+/* ===== HEADINGS ===== */
+h1{
+  font-size:3.2em;
+  font-weight:800;
+  background:linear-gradient(90deg,var(--gold),var(--neon),var(--gold));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+h2{
+  margin-top:70px;
+  color:var(--gold);
+}
+
+/* ===== TEXT ===== */
+p{
+  line-height:1.7;
+  opacity:.9;
+}
+ul{
+  margin-top:20px;
+}
+li{
+  margin-bottom:10px;
+}
+
+/* ===== CARD ===== */
+.card{
+  margin-top:40px;
+  padding:40px;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:25px;
+  backdrop-filter:blur(25px);
+  box-shadow:0 0 60px rgba(0,245,255,.2);
+}
+
+/* ===== FORM ===== */
+input,textarea,button{
+  width:100%;
+  padding:18px;
+  margin-top:15px;
+  border-radius:14px;
+  border:none;
+  font-size:1em;
+}
+textarea{
+  min-height:120px;
+  resize:vertical;
+}
+button{
+  background:linear-gradient(90deg,var(--gold),var(--neon));
+  font-weight:700;
+  cursor:pointer;
+}
+.success{
+  margin-top:20px;
+  color:#00ff9c;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">CYBER FINANCE LAB</div>
+  <div>
+    <a href="index.html">Головна</a>
+    <a href="index2.html">Безпека</a>
+    <a href="index3.html">Core Banking</a>
+    <a href="index4.html">Data Science</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<h1>📧 Контакти та зворотний звʼязок</h1>
+
+<p>
+Ця сторінка демонструє, як у фінансових та корпоративних системах
+реалізується <b>збір звернень користувачів</b>.
+</p>
+
+<p>
+У реальних банках такі анкети:
+</p>
+
+<ul>
+  <li>📌 зберігаються у базах даних</li>
+  <li>📌 використовуються службами підтримки</li>
+  <li>📌 аналізуються для покращення сервісів</li>
+</ul>
+
+<p>
+У даному навчальному проєкті анкета
+<b>зберігається у текстовому файлі</b>,
+що демонструє принцип збереження даних.
+</p>
+
+<h2>📝 Анкета зворотного звʼязку</h2>
+
+<div class="card">
+  <input id="name" placeholder="Ваше імʼя">
+  <input id="email" placeholder="Email">
+  <textarea id="message" placeholder="Ваше повідомлення"></textarea>
+  <button onclick="saveForm()">Надіслати та зберегти</button>
+  <div class="success" id="status"></div>
+</div>
+
+</div>
+
+<script>
+function saveForm(){
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+  const status = document.getElementById("status");
+
+  if(!name || !email || !message){
+    status.textContent = "❌ Заповніть усі поля";
+    return;
+  }
+
+  const date = new Date().toLocaleString();
+
+  const content =
+`Анкета зворотного звʼязку
+-------------------------
+Дата: ${date}
+Імʼя: ${name}
+Email: ${email}
+
+Повідомлення:
+${message}
+-------------------------`;
+
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "feedback.txt";
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+  status.textContent = "✅ Анкета збережена у файл feedback.txt";
+
+  document.getElementById("name").value = "";
+  document.getElementById("email").value = "";
+  document.getElementById("message").value = "";
+}
+</script>
+
+</body>
+</html>

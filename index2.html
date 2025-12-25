@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security & Cryptography</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#05070f;
+  --glass:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.15);
+  --gold:#fca311;
+  --neon:#00f5ff;
+  --text:#e6e6e6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Montserrat',sans-serif;
+  background:radial-gradient(circle at top,#10162b,#05070f);
+  color:var(--text);
+}
+
+/* ===== NAV ===== */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 60px;
+  background:var(--glass);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:30px;
+}
+.logo{
+  font-weight:800;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+  max-width:1200px;
+  margin:100px auto;
+  padding:40px;
+}
+
+/* ===== HEADINGS ===== */
+h1{
+  font-size:3.2em;
+  font-weight:800;
+  background:linear-gradient(90deg,var(--gold),var(--neon),var(--gold));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+h2{
+  margin-top:70px;
+  color:var(--gold);
+}
+h3{
+  color:var(--neon);
+}
+
+/* ===== TEXT ===== */
+p{
+  line-height:1.7;
+  opacity:.9;
+}
+ul{
+  margin-top:20px;
+}
+li{
+  margin-bottom:10px;
+}
+
+/* ===== CARDS ===== */
+.card{
+  margin-top:40px;
+  padding:40px;
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:25px;
+  backdrop-filter:blur(25px);
+  box-shadow:0 0 60px rgba(0,245,255,.2);
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 100px rgba(0,245,255,.5);
+}
+
+/* ===== INPUTS ===== */
+input,button{
+  width:100%;
+  padding:18px;
+  margin-top:15px;
+  border-radius:14px;
+  border:none;
+  font-size:1em;
+}
+button{
+  background:linear-gradient(90deg,var(--gold),var(--neon));
+  font-weight:700;
+  cursor:pointer;
+}
+.output{
+  margin-top:25px;
+  padding:25px;
+  background:#02050d;
+  border-radius:14px;
+  font-family:monospace;
+  word-break:break-all;
+  box-shadow:inset 0 0 20px #000;
+}
+
+/* ===== STATS ===== */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+  margin-top:50px;
+}
+.stat{
+  text-align:center;
+  padding:30px;
+  border-radius:20px;
+  background:rgba(255,255,255,.06);
+}
+.value{
+  font-size:2.4em;
+  font-weight:800;
+  color:var(--gold);
+  text-shadow:0 0 20px rgba(252,163,17,.6);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">CYBER FINANCE LAB</div>
+  <div>
+    <a href="index.html">Головна</a>
+    <a href="index3.html">Core Banking</a>
+    <a href="index4.html">Data Science</a>
+    <a href="index5.html">Контакти</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<h1>🛡️ Кібербезпека та криптографія</h1>
+
+<p>
+Сучасні фінансові системи обробляють <b>мільйони транзакцій щосекунди</b>.
+Будь-який витік даних у банківській системі призводить до
+фінансових збитків, юридичної відповідальності та втрати довіри клієнтів.
+</p>
+
+<p>
+Саме тому <b>кібербезпека</b> та <b>криптографія</b> є фундаментом
+будь-якого цифрового банку.
+</p>
+
+<!-- ===== STATS ===== -->
+<div class="stats">
+  <div class="stat">
+    <div class="value" data-val="256">0</div>
+    <p>Біт хешу (SHA-256)</p>
+  </div>
+  <div class="stat">
+    <div class="value" data-val="99.99">0</div>
+    <p>% атак заблоковано</p>
+  </div>
+  <div class="stat">
+    <div class="value" data-val="0.001">0</div>
+    <p>Ймовірність колізії</p>
+  </div>
+</div>
+
+<h2>🔐 Навіщо потрібне хешування паролів?</h2>
+
+<p>
+У реальних банківських системах <b>паролі ніколи не зберігаються у відкритому вигляді</b>.
+Навіть адміністратор системи не має доступу до паролів користувачів.
+</p>
+
+<p>
+Замість цього використовується <b>криптографічне хешування</b> —
+незворотне математичне перетворення.
+</p>
+
+<ul>
+  <li>✔ Неможливо відновити пароль з хешу</li>
+  <li>✔ Одна зміна символу повністю змінює результат</li>
+  <li>✔ Навіть витік бази даних не розкриває паролі</li>
+</ul>
+
+<h3>🔎 Демонстрація алгоритму SHA-256</h3>
+
+<p>
+Нижче показано навчальну демонстрацію того,
+як введений пароль перетворюється у криптографічний хеш.
+</p>
+
+<p>
+<b>У реальних системах</b> додатково використовуються:
+salt, багаторазове хешування та захищені сховища.
+</p>
+
+<div class="card">
+  <input id="password" placeholder="Введіть пароль">
+  <button onclick="hashPassword()">Згенерувати SHA-256</button>
+  <div class="output" id="hashOutput">Очікування введення…</div>
+</div>
+
+<h2>🧩 Багатофакторна автентифікація (MFA)</h2>
+
+<p>
+Навіть найнадійніший пароль може бути скомпрометований.
+Тому сучасні банки використовують <b>Multi-Factor Authentication</b>.
+</p>
+
+<p>
+MFA поєднує декілька незалежних факторів безпеки:
+</p>
+
+<ul>
+  <li>🔑 Те, що користувач знає — пароль</li>
+  <li>📱 Те, що користувач має — телефон або токен</li>
+  <li>🧬 Те, ким користувач є — біометрія</li>
+</ul>
+
+<p>
+Це дозволяє зупинити понад <b>99% атак</b>,
+навіть якщо пароль було викрадено.
+</p>
+
+</div>
+
+<script>
+/* ===== COUNT UP STATS ===== */
+document.querySelectorAll('.value').forEach(el=>{
+  const target=parseFloat(el.dataset.val);
+  let cur=0;
+  const step=target/80;
+  const i=setInterval(()=>{
+    cur+=step;
+    if(cur>=target){
+      el.textContent=target;
+      clearInterval(i);
+    }else{
+      el.textContent=cur.toFixed(2);
+    }
+  },20);
+});
+
+/* ===== REAL SHA-256 ===== */
+async function hashPassword(){
+  const text=document.getElementById("password").value;
+  if(!text) return;
+  const enc=new TextEncoder().encode(text);
+  const buf=await crypto.subtle.digest("SHA-256",enc);
+  const hash=[...new Uint8Array(buf)]
+    .map(b=>b.toString(16).padStart(2,"0"))
+    .join("");
+  document.getElementById("hashOutput").textContent=hash;
+}
+</script>
+
+</body>
+</html>
